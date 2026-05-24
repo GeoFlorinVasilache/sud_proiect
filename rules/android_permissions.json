@@ -1,0 +1,38 @@
+{
+  "rules": [
+    {
+      "id": "android.permission.dangerous",
+      "category": "Android Manifest",
+      "severity": "medium",
+      "title": "Dangerous Android permission",
+      "description": "The manifest requests a permission commonly associated with sensitive user data or privileged behavior.",
+      "recommendation": "Verify the permission is required for core functionality and document why it is needed.",
+      "pattern": "<uses-permission[^>]+android:name=[\"']android\\.permission\\.(READ_SMS|SEND_SMS|RECEIVE_SMS|READ_CONTACTS|WRITE_CONTACTS|READ_CALL_LOG|WRITE_CALL_LOG|RECORD_AUDIO|CAMERA|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|READ_PHONE_STATE|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES)[\"']",
+      "include_globs": ["**/AndroidManifest.xml"],
+      "max_findings": 100
+    },
+    {
+      "id": "android.manifest.cleartext_traffic",
+      "category": "Android Manifest",
+      "severity": "medium",
+      "title": "Cleartext traffic enabled",
+      "description": "The application appears to allow cleartext HTTP traffic.",
+      "recommendation": "Disable cleartext traffic unless there is a documented compatibility requirement.",
+      "pattern": "android:usesCleartextTraffic=[\"']true[\"']",
+      "include_globs": ["**/AndroidManifest.xml"],
+      "max_findings": 25
+    },
+    {
+      "id": "android.component.exported",
+      "category": "Android Manifest",
+      "severity": "low",
+      "title": "Exported Android component",
+      "description": "An exported component may be reachable by other applications.",
+      "recommendation": "Review exported activities, receivers, services, and providers for proper authorization checks.",
+      "pattern": "android:exported=[\"']true[\"']",
+      "include_globs": ["**/AndroidManifest.xml"],
+      "max_findings": 100
+    }
+  ]
+}
+

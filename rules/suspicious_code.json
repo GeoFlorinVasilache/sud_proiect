@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "id": "code.runtime_exec",
+      "category": "Suspicious Code",
+      "severity": "high",
+      "title": "Runtime command execution",
+      "description": "The app appears to execute shell commands at runtime.",
+      "recommendation": "Review whether command execution is necessary and validate all inputs reaching this code path.",
+      "pattern": "Runtime\\.getRuntime\\(\\)\\.exec\\(",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.smali"],
+      "max_findings": 50
+    },
+    {
+      "id": "code.dynamic_dex_loading",
+      "category": "Suspicious Code",
+      "severity": "high",
+      "title": "Dynamic DEX loading",
+      "description": "The app references dynamic DEX loading, which can be used for plugin systems or evasive behavior.",
+      "recommendation": "Verify the loaded code source, integrity checks, and business justification.",
+      "pattern": "\\b(DexClassLoader|PathClassLoader)\\b",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.smali"],
+      "max_findings": 50
+    },
+    {
+      "id": "code.native_library_loading",
+      "category": "Suspicious Code",
+      "severity": "medium",
+      "title": "Native library loading",
+      "description": "The app loads native code, which may hide sensitive or security-critical logic from Java-level review.",
+      "recommendation": "Review packaged native libraries and confirm they are expected.",
+      "pattern": "System\\.load(Library)?\\(",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.smali"],
+      "max_findings": 50
+    },
+    {
+      "id": "code.sms_api_usage",
+      "category": "Suspicious Code",
+      "severity": "medium",
+      "title": "SMS API usage",
+      "description": "The app references Android SMS APIs.",
+      "recommendation": "Confirm SMS behavior is user-visible, permission-gated, and required by the application.",
+      "pattern": "\\bSmsManager\\b|sendTextMessage\\(",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.smali"],
+      "max_findings": 50
+    }
+  ]
+}
+

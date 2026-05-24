@@ -1,0 +1,45 @@
+{
+  "rules": [
+    {
+      "id": "network.cleartext_url",
+      "category": "Network",
+      "severity": "medium",
+      "title": "Hardcoded cleartext URL",
+      "description": "A hardcoded HTTP URL was found. Cleartext traffic can expose data to interception.",
+      "recommendation": "Use HTTPS endpoints and enforce TLS validation.",
+      "pattern": "http://[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%-]+",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.xml", "**/*.json", "**/*.properties", "**/*.smali"],
+      "ignore_patterns": [
+        "http://schemas\\.android\\.com/",
+        "http://www\\.w3\\.org/",
+        "http://schema\\.org/",
+        "http://goo\\.gl/"
+      ],
+      "max_findings": 100
+    },
+    {
+      "id": "network.hardcoded_url",
+      "category": "Network",
+      "severity": "low",
+      "title": "Hardcoded HTTPS URL",
+      "description": "A hardcoded HTTPS network endpoint was found in the app package.",
+      "recommendation": "Verify the endpoint is expected and does not expose staging, internal, or deprecated services.",
+      "pattern": "https://[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%-]+",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.xml", "**/*.json", "**/*.properties", "**/*.smali"],
+      "ignore_patterns": ["https://schemas\\.android\\.com/", "https://www\\.w3\\.org/"],
+      "max_findings": 100
+    },
+    {
+      "id": "network.hardcoded_ipv4",
+      "category": "Network",
+      "severity": "low",
+      "title": "Hardcoded IPv4 address",
+      "description": "A hardcoded IPv4 address was found in the decompiled artifacts.",
+      "recommendation": "Confirm this address is not an internal, staging, or sensitive service.",
+      "pattern": "\\b([0-9]{1,3}\\.){3}[0-9]{1,3}\\b",
+      "include_globs": ["**/*.java", "**/*.kt", "**/*.xml", "**/*.json", "**/*.properties", "**/*.smali"],
+      "ignore_patterns": ["[A-Za-z_$][A-Za-z0-9_$]*(\\.[0-9]+){3,}"],
+      "max_findings": 100
+    }
+  ]
+}
